@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المبرمج مرتضى | Programmer Mortada — مشاريع حقيقية كل يوم</title>
+<meta name="description" content="الموقع الشخصي للمبرمج مرتضى — مهندس برمجيات وأمن سيبراني. 10 مشاريع حقيقية كل يوم: أمن سيبراني، بايثون، مسيّرات، ذكاء اصطناعي، هندسة كمبيوتر. Programmer Mortada — software engineer & cybersecurity, 10 real projects every day.">
+<link rel="icon" href="assets/sabouna-icon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#070b1a;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.13);--txt:#f2f5ff;--mut:#a7b2d4;--red:#ff2e3e;--gold:#ffc24d;--cy:#38e1ff;--gr:#3dff9e}
+body{font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden;min-height:100vh}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;z-index:0;animation:drift 14s ease-in-out infinite alternate}
+.o1{width:420px;height:420px;background:#5b1030;top:-120px;inset-inline-start:-100px}
+.o2{width:380px;height:380px;background:#0b2a5e;bottom:-100px;inset-inline-end:-80px;animation-delay:-6s}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.15)}}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:auto;padding:18px 16px 90px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800}
+.ball{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ff8a8a,#ff2e3e 45%,#b3001b);position:relative;box-shadow:0 6px 24px rgba(255,46,62,.55);flex:none;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.eye{position:absolute;top:17px;width:9px;height:13px;background:#fff;border-radius:50%}
+.eye::after{content:'';position:absolute;inset:3px 2px;background:#111;border-radius:50%;transition:transform .12s}
+.eye.l{inset-inline-start:12px}.eye.r{inset-inline-end:12px}
+button{font:inherit;cursor:pointer}
+.lang{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:700;backdrop-filter:blur(8px)}
+.lang:hover{border-color:var(--red)}
+.hero{text-align:center;padding:44px 10px 26px;animation:rise .8s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.hero .ball{width:110px;height:110px;margin:0 auto 18px}
+.hero .eye{top:42px;width:20px;height:30px}.hero .eye.l{inset-inline-start:28px}.hero .eye.r{inset-inline-end:28px}
+h1{font-size:clamp(30px,6vw,54px);line-height:1.25}
+h1 .grad{background:linear-gradient(90deg,#ff5a5a,var(--gold),var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:clamp(15px,2.6vw,19px);margin:12px auto;max-width:760px;line-height:1.9}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.cta a{text-decoration:none;color:#fff;font-weight:800;padding:12px 24px;border-radius:999px;background:linear-gradient(135deg,#ff2e3e,#c4001d);box-shadow:0 8px 26px rgba(255,46,62,.4);transition:transform .2s}
+.cta a.alt{background:var(--card);border:1px solid var(--line);box-shadow:none}
+.cta a:hover{transform:translateY(-3px)}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(14px);padding:20px;margin:22px 0;animation:rise .8s .15s ease both}
+.glass h2{font-size:21px;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.pulse{width:11px;height:11px;border-radius:50%;background:var(--gr);box-shadow:0 0 0 0 rgba(61,255,158,.6);animation:pl 1.8s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.stat b{font-size:34px;display:block;background:linear-gradient(180deg,#fff,#9fd8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--mut);font-size:13px}
+.bars{margin-top:16px;display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:130px 1fr 34px;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
+.track{height:12px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+.fill{height:100%;border-radius:99px;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.latest{margin-top:14px;color:var(--mut);font-size:14px}.latest a{color:var(--cy);font-weight:700;text-decoration:none}
+.tools{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:8px 0 16px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--txt);padding:9px 17px;border-radius:999px;font-weight:700;transition:.2s}
+.chip:hover{transform:translateY(-2px)}.chip.on{background:linear-gradient(135deg,#ff2e3e,#c4001d);border-color:transparent}
+#q{flex:1;min-width:180px;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:999px;color:var(--txt);padding:11px 18px;font:inherit}
+#q:focus{outline:2px solid var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;backdrop-filter:blur(10px);transition:transform .25s,border-color .25s;animation:rise .5s ease both}
+.card:hover{transform:translateY(-5px);border-color:rgba(255,46,62,.6)}
+.card .tag{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border-radius:99px;background:rgba(56,225,255,.14);color:var(--cy)}
+.card h3{margin:11px 0 4px;font-size:18px;line-height:1.5}
+.card .en{color:var(--mut);font-size:13px;direction:ltr;text-align:start}
+.card p{color:var(--mut);font-size:14px;line-height:1.85;margin:9px 0 13px;min-height:52px}
+.card .date{font-size:12px;color:#7d89ad}
+.links{display:flex;gap:8px;margin-top:12px}
+.links a{flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:13px;padding:10px;border-radius:12px;color:#fff;background:linear-gradient(135deg,#ff2e3e,#c4001d)}
+.links a.repo{background:rgba(255,255,255,.09);border:1px solid var(--line)}
+.empty{text-align:center;color:var(--mut);padding:40px}
+.social{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.social a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--txt);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:16px;padding:16px;font-weight:800;transition:.2s}
+.social a:hover{transform:translateY(-3px);border-color:var(--gold)}
+.social small{display:block;color:var(--mut);font-weight:400;margin-top:2px}
+.ic{font-size:26px;animation:bob 3.4s ease-in-out infinite}
+footer{text-align:center;color:var(--mut);padding:26px;font-size:14px;line-height:2}
+#fab{position:fixed;bottom:20px;inset-inline-end:20px;z-index:50;border:none;background:none}
+#fab .ball{width:66px;height:66px}#fab .eye{top:24px;width:12px;height:17px}#fab .eye.l{inset-inline-start:17px}#fab .eye.r{inset-inline-end:17px}
+#panel{position:fixed;bottom:98px;inset-inline-end:16px;z-index:50;width:min(370px,calc(100vw - 32px));background:rgba(13,18,40,.96);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(16px);display:none;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+#panel.open{display:flex;animation:rise .35s ease both}
+#panel header{padding:14px 16px;font-weight:800;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+#panel header button{background:none;border:none;color:var(--mut);font-size:18px}
+#msgs{padding:14px;display:grid;gap:9px;max-height:320px;overflow:auto;font-size:14px;line-height:1.8}
+.m{padding:10px 13px;border-radius:14px;background:rgba(255,255,255,.07)}
+.m.me{background:rgba(255,46,62,.22);justify-self:end}
+.quick{display:flex;gap:7px;flex-wrap:wrap;padding:0 14px 10px}
+.quick button{background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--txt);border-radius:99px;padding:6px 12px;font-size:12px}
+#ask{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+#ask input{flex:1;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:10px 12px;font:inherit}
+#ask button{background:linear-gradient(135deg,#ff2e3e,#c4001d);border:none;color:#fff;border-radius:12px;padding:10px 16px;font-weight:800}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div>
+<div class="wrap">
+<nav>
+  <div class="logo"><div class="ball"><span class="eye l"></span><span class="eye r"></span></div><span data-i="brand"></span></div>
+  <button class="lang" id="langBtn" onclick="toggleLang()"></button>
+</nav>
+
+<section class="hero">
+  <div class="ball"><span class="eye l"></span><span class="eye r"></span></div>
+  <h1 data-i="h1"></h1>
+  <p class="sub" data-i="sub"></p>
+  <div class="cta">
+    <a href="#projects" data-i="cta1"></a>
+    <a class="alt" href="https://sabouna-ai-production.up.railway.app" target="_blank" rel="noopener" data-i="cta2"></a>
+    <a class="alt" href="https://www.youtube.com/@MortadaDailyProjects" target="_blank" rel="noopener" data-i="cta3"></a>
+  </div>
+</section>
+
+<section class="glass" id="dash">
+  <h2><span class="pulse"></span><span data-i="dash"></span></h2>
+  <div class="stats" id="stats"></div>
+  <div class="bars" id="bars"></div>
+  <p class="latest" id="latest"></p>
+</section>
+
+<section id="projects">
+  <div class="glass" style="margin-bottom:14px">
+    <h2>🚀 <span data-i="gallery"></span></h2>
+    <div class="tools" id="filters"></div>
+    <div class="tools"><input id="q" oninput="render()"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" style="display:none"></div>
+  </div>
+</section>
+
+<section class="glass">
+  <h2>🔗 <span data-i="follow"></span></h2>
+  <div class="social">
+    <a href="https://github.com/Murtaza-omr" target="_blank" rel="noopener"><span class="ic">🐙</span><span>GitHub<small>Murtaza-omr</small></span></a>
+    <a href="https://www.youtube.com/@MortadaDailyProjects" target="_blank" rel="noopener"><span class="ic">▶️</span><span>YouTube<small>@MortadaDailyProjects</small></span></a>
+    <a href="https://x.com/Mutraza_ai" target="_blank" rel="noopener"><span class="ic">𝕏</span><span>X (Twitter)<small>@Mutraza_ai</small></span></a>
+    <a href="https://sabouna-ai-production.up.railway.app" target="_blank" rel="noopener"><span class="ic">🔴</span><span data-i="sabounaLink"></span></a>
+  </div>
+</section>
+
+<footer data-i="footer"></footer>
+</div>
+
+<button id="fab" onclick="togglePanel()" aria-label="Sabouna AI"><div class="ball"><span class="eye l"></span><span class="eye r"></span></div></button>
+<div id="panel">
+  <header><span>🔴 <span data-i="assistant"></span></span><button onclick="togglePanel()">✕</button></header>
+  <div id="msgs"></div>
+  <div class="quick" id="quick"></div>
+  <form id="ask" onsubmit="return ask(event)"><input id="qin"><button data-i="send"></button></form>
+</div>
+
+<script>
+/* ===== PROJECTS DATA — append one entry per new daily project ===== */
+const PROJECTS = [
+ {
+  "date": "2026-12-18 12:00",
+  "field": "ai",
+  "ar": "مختبر ذكاء النصوص والمشاعر",
+  "en": "Text Intelligence & Sentiment Lab",
+  "ideaAr": "مشاعر عربي/عراقي/إنجليزي بمعجم شفاف",
+  "ideaEn": "Arabic/Iraqi/English sentiment, TF-IDF and a trainable Naive Bayes classifier.",
+  "preview": "https://murtaza-omr.github.io/text-intelligence-sentiment-lab/",
+  "repo": "https://github.com/Murtaza-omr/text-intelligence-sentiment-lab"
+ },
+ {
+  "date": "2026-12-18 10:00",
+  "field": "drone",
+  "ar": "مختبر ميزانية رابط المسيّرات",
+  "en": "Drone Link Budget Lab",
+  "ideaAr": "مدى رابط التحكم/الفيديو من أرقام الجهاز الحقيقية: FSPL/EIRP/قدرة استقبال/هامش بعد الخبو/مدى أقصى + فريسنل عند العائق وانتفاخ أرض k=4/3 وخ…",
+  "ideaEn": "Link budget physics: FSPL, EIRP, fade margin, max range and Fresnel clearance.",
+  "preview": "https://murtaza-omr.github.io/drone-link-budget-lab/",
+  "repo": "https://github.com/Murtaza-omr/drone-link-budget-lab"
+ },
+ {
+  "date": "2026-12-18 08:00",
+  "field": "python",
+  "ar": "استوديو Cron ببايثون",
+  "en": "Python Cron Studio",
+  "ideaAr": "تعبير Cron حقيقي: مواعيد فعلية ووصف بشري + إحصائيات 7/30/365 يوماً وخريطة حرارة + كشف تعارض جدولين + توليد APScheduler بأسماء أيام صحيحة/…",
+  "ideaEn": "Real cron schedules, human descriptions, heatmaps, conflicts and Python code.",
+  "preview": "https://murtaza-omr.github.io/python-cron-studio/",
+  "repo": "https://github.com/Murtaza-omr/python-cron-studio"
+ },
+ {
+  "date": "2026-12-18 06:00",
+  "field": "cyber",
+  "ar": "رادار انتحال النطاقات والعلامات",
+  "en": "Domain Impersonation Radar",
+  "ideaAr": "توليد شبيهات علامة بـ11 تقنية بتناوب عادل + فحص حي DNS",
+  "ideaEn": "Typosquatting generation with live DNS checks and impersonation risk scoring.",
+  "preview": "https://murtaza-omr.github.io/domain-impersonation-radar/",
+  "repo": "https://github.com/Murtaza-omr/domain-impersonation-radar"
+ },
+ {
+  "date": "2026-12-18 00:00",
+  "field": "computer",
+  "ar": "مخطّط الشبكات الفرعية VLSM وIPAM",
+  "en": "Subnet VLSM & IPAM Planner",
+  "ideaAr": "شبكة أساسية + أجهزة كل قسم/VLAN + نمو وبوابة و/31: تخصيص VLSM أكبر-أولاً على حدود ثنائية + مساحة حرة CIDR + حاسبة وتقسيم FLSM + كاشف تداخ…",
+  "ideaEn": "VLSM allocation, free-space CIDRs, overlap detection and IPAM inventory.",
+  "preview": "https://murtaza-omr.github.io/subnet-vlsm-ipam-planner/",
+  "repo": "https://github.com/Murtaza-omr/subnet-vlsm-ipam-planner"
+ },
+ {
+  "date": "2026-12-17 22:00",
+  "field": "ai",
+  "ar": "مختبر الرؤية الحاسوبية",
+  "en": "Computer Vision Lab",
+  "ideaAr": "صورة حقيقية",
+  "ideaEn": "Real in-browser computer vision: edges, Otsu, K-Means segmentation and morphology.",
+  "preview": "https://murtaza-omr.github.io/computer-vision-lab/",
+  "repo": "https://github.com/Murtaza-omr/computer-vision-lab"
+ },
+ {
+  "date": "2026-12-17 20:00",
+  "field": "drone",
+  "ar": "رادار طقس الطيران للمسيّرات",
+  "en": "Drone Flight Weather Radar",
+  "ideaAr": "قرار Go/No-Go حي من Open-Meteo: رياح ارتفاع الطيران مستوفاة لوغاريتمياً من 10/80/120/180م + هبّة تقديرية بالأعلى + مطر/رؤية/قاعدة غيوم LC…",
+  "ideaEn": "Live Go/No-Go flight weather decision from Open-Meteo with best windows.",
+  "preview": "https://murtaza-omr.github.io/drone-flight-weather-radar/",
+  "repo": "https://github.com/Murtaza-omr/drone-flight-weather-radar"
+ },
+ {
+  "date": "2026-12-17 18:00",
+  "field": "python",
+  "ar": "استوديو عقود واجهات بايثون OpenAPI",
+  "en": "Python OpenAPI Contract Studio",
+  "ideaAr": "مواصفة OpenAPI/Swagger JSON حقيقية: درجة صحة عقد شفافة + كشف أخطاء ومراجع $ref مكسورة وأمان غير معرّف + كشف كسر توافق بين نسختين",
+  "ideaEn": "OpenAPI contract health, breaking-change detection and Python client generation.",
+  "preview": "https://murtaza-omr.github.io/python-openapi-contract-studio/",
+  "repo": "https://github.com/Murtaza-omr/python-openapi-contract-studio"
+ },
+ {
+  "date": "2026-12-17 16:00",
+  "field": "cyber",
+  "ar": "استوديو ثقة وانتشار DNS",
+  "en": "DNS Trust & Propagation Studio",
+  "ideaAr": "فحص حي عبر 3 محلّلات DoH",
+  "ideaEn": "Live DNS propagation and trust checks across three DoH resolvers.",
+  "preview": "https://murtaza-omr.github.io/dns-trust-propagation-studio/",
+  "repo": "https://github.com/Murtaza-omr/dns-trust-propagation-studio"
+ },
+ {
+  "date": "2026-12-17 14:00",
+  "field": "computer",
+  "ar": "مختبر جدولة المعالج",
+  "en": "CPU Scheduling Lab",
+  "ideaAr": "عمليات المستخدم + 7 خوارزميات جدولة دقيقة",
+  "ideaEn": "Seven exact CPU scheduling algorithms with animated Gantt and comparison.",
+  "preview": "https://murtaza-omr.github.io/cpu-scheduling-lab/",
+  "repo": "https://github.com/Murtaza-omr/cpu-scheduling-lab"
+ },
+ {
+  "date": "2026-12-17 12:00",
+  "field": "ai",
+  "ar": "مختبر RAG والبحث الاسترجاعي",
+  "en": "RAG Retrieval Lab",
+  "ideaAr": "تقطيع مستندات حقيقي بأربع استراتيجيات",
+  "ideaEn": "Document chunking plus BM25/TF-IDF/hybrid retrieval with labeled evaluation.",
+  "preview": "https://murtaza-omr.github.io/rag-retrieval-lab/",
+  "repo": "https://github.com/Murtaza-omr/rag-retrieval-lab"
+ },
+ {
+  "date": "2026-12-17 10:00",
+  "field": "drone",
+  "ar": "مخطّط أنماط بحث وإنقاذ المسيّرات",
+  "en": "Drone SAR Search Pattern Planner",
+  "ideaAr": "أنماط IAMSAR الأربعة",
+  "ideaEn": "IAMSAR search patterns, coverage factor, detection probability and GPX/KML export.",
+  "preview": "https://murtaza-omr.github.io/drone-sar-search-planner/",
+  "repo": "https://github.com/Murtaza-omr/drone-sar-search-planner"
+ },
+ {
+  "date": "2026-12-17 08:00",
+  "field": "python",
+  "ar": "استوديو التعابير النمطية ببايثون",
+  "en": "Python Regex Studio",
+  "ideaAr": "اختبار Python regex حقيقي: شرح رموز/مجموعات مسماة وأعلام مضمّنة ووضع x/استخراج CSV-JSON/استبدال re.sub/مكتبة 14 نمطاً/كود بايثون وpytest/…",
+  "ideaEn": "Real Python regex testing, explanation, extraction, replacement and code generation.",
+  "preview": "https://murtaza-omr.github.io/python-regex-studio/",
+  "repo": "https://github.com/Murtaza-omr/python-regex-studio"
+ },
+ {
+  "date": "2026-12-17 06:00",
+  "field": "cyber",
+  "ar": "استوديو خصوصية وأمان HAR",
+  "en": "HAR Privacy & Security Studio",
+  "ideaAr": "تحليل HAR حقيقي محلياً بالكامل: متعقّبات معروفة/كوكيز وترويسات أمان بقيمها/أسرار بالأسماء فقط + تنقيح REDACTED يشمل أجسام الردود والfragm…",
+  "ideaEn": "Local HAR privacy analysis: trackers, cookies, security headers and redaction.",
+  "preview": "https://murtaza-omr.github.io/har-privacy-security-studio/",
+  "repo": "https://github.com/Murtaza-omr/har-privacy-security-studio"
+ },
+ {
+  "date": "2026-12-17 00:00",
+  "field": "computer",
+  "ar": "مختبر الكاش والتسلسل الهرمي للذاكرة",
+  "en": "Cache & Memory Hierarchy Lab",
+  "ideaAr": "عناوين ذاكرة حقيقية",
+  "ideaEn": "Exact L1/L2 cache simulation on real address traces with AMAT and 3C analysis.",
+  "preview": "https://murtaza-omr.github.io/cache-memory-hierarchy-lab/",
+  "repo": "https://github.com/Murtaza-omr/cache-memory-hierarchy-lab"
+ },
+ {
+  "date": "2026-12-16 22:00",
+  "field": "ai",
+  "ar": "مختبر محرك التوصية",
+  "en": "Recommendation Engine Lab",
+  "ideaAr": "أنظمة توصية حقيقية بالمتصفح على تقييمات المستخدم CSV/يدوي: 4 نماذج",
+  "ideaEn": "Four real recommender models evaluated on held-out ratings with explanations.",
+  "preview": "https://murtaza-omr.github.io/recommendation-engine-lab/",
+  "repo": "https://github.com/Murtaza-omr/recommendation-engine-lab"
+ },
+ {
+  "date": "2026-12-16 20:00",
+  "field": "drone",
+  "ar": "مختبر دفع المسيّرات",
+  "en": "Drone Propulsion Lab",
+  "ideaAr": "محرك KV+مروحة+بطارية: دفع T=Ct·ρ·n²·D⁴/خانق تحويم/زمن طيران/تيارات بطارية ممتلئة/تصادم مراوح/مقارنة إعدادات + لوحة تحكم وعداد متحرك",
+  "ideaEn": "Motor, propeller and battery physics: thrust, hover throttle and flight time.",
+  "preview": "https://murtaza-omr.github.io/drone-propulsion-lab/",
+  "repo": "https://github.com/Murtaza-omr/drone-propulsion-lab"
+ },
+ {
+  "date": "2026-12-16 18:00",
+  "field": "python",
+  "ar": "استوديو صحة تبعيات بايثون",
+  "en": "Python Dependency Health Studio",
+  "ideaAr": "فحص requirements.txt حي ضد PyPI: ثغرات الإصدار المثبّت",
+  "ideaEn": "Check requirements.txt live against PyPI for vulnerabilities, licenses and upgrades.",
+  "preview": "https://murtaza-omr.github.io/python-dependency-health-studio/",
+  "repo": "https://github.com/Murtaza-omr/python-dependency-health-studio"
+ },
+ {
+  "date": "2026-12-16 16:00",
+  "field": "cyber",
+  "ar": "استوديو أولويات الثغرات KEV + EPSS + CVSS",
+  "en": "Vulnerability Prioritization Studio",
+  "ideaAr": "كتالوج CISA KEV الحي + EPSS من FIRST + حاسبة CVSS 3.1 رسمية + درجة أولوية شفافة وSLA ولوحة تحكم وخطة إصلاح",
+  "ideaEn": "Live CISA KEV + EPSS + CVSS 3.1 vulnerability prioritization and fix plan.",
+  "preview": "https://murtaza-omr.github.io/vuln-prioritization-studio/",
+  "repo": "https://github.com/Murtaza-omr/vuln-prioritization-studio"
+ },
+ {
+  "date": "2026-12-16 14:00",
+  "field": "computer",
+  "ar": "استوديو تجميعة الحاسوب وفحص عنق الزجاجة",
+  "en": "PC Build & Bottleneck Studio",
+  "ideaAr": "اختيار قطع حقيقية",
+  "ideaEn": "PC part compatibility checks, bottleneck and FPS estimates, power and cost.",
+  "preview": "https://murtaza-omr.github.io/pc-build-bottleneck-studio/",
+  "repo": "https://github.com/Murtaza-omr/pc-build-bottleneck-studio"
+ },
+ {
+  "date": "2026-12-16 12:00",
+  "field": "ai",
+  "ar": "استوديو التنبؤ بالسلاسل الزمنية",
+  "en": "Time Series Forecasting Studio",
+  "ideaAr": "حتى 8 نماذج حقيقية",
+  "ideaEn": "Up to 8 real forecasting models compete with backtesting and confidence intervals.",
+  "preview": "https://murtaza-omr.github.io/time-series-forecasting-studio/",
+  "repo": "https://github.com/Murtaza-omr/time-series-forecasting-studio"
+ },
+ {
+  "date": "2026-12-16 10:00",
+  "field": "drone",
+  "ar": "مخطّط مهام التصوير المساحي للمسيّرات",
+  "en": "Drone Photogrammetry Mission Planner",
+  "ideaAr": "من كاميرا حقيقية: GSD/بصمة/تداخل/خطوط طيران/صور/مسافة/وقت/بطاريات/ضبابية حركة + خريطة مسار متحركة ورسم حساسية ارتفاع وتصدير JSON/CSV وحفظ…",
+  "ideaEn": "GSD, footprint, overlap, flight lines, photos, batteries and mission export.",
+  "preview": "https://murtaza-omr.github.io/drone-photogrammetry-planner/",
+  "repo": "https://github.com/Murtaza-omr/drone-photogrammetry-planner"
+ },
+ {
+  "date": "2026-12-16 08:00",
+  "field": "python",
+  "ar": "استوديو تنظيف البيانات ببايثون",
+  "en": "Python Data Cleaning Studio",
+  "ideaAr": "رفع/لصق CSV + ملف تعريف حقيقي لكل عمود ولوحة جودة + خط تنظيف قابل للتكرار",
+  "ideaEn": "Profile and clean CSV data with a repeatable pipeline and generated Python script.",
+  "preview": "https://murtaza-omr.github.io/python-data-cleaning-studio/",
+  "repo": "https://github.com/Murtaza-omr/python-data-cleaning-studio"
+ },
+ {
+  "date": "2026-12-16 06:00",
+  "field": "cyber",
+  "ar": "رادار سجلات الأمان",
+  "en": "Security Log Radar",
+  "ideaAr": "محلّل سجلات SIEM-lite بالمتصفح: SSH/Apache/Nginx/JSON/CSV + كشف تخمين وحشو اعتماد ومسح 404 وأدوات مسح وحقن SQL/XSS/اجتياز + لوحة تحكم ودر…",
+  "ideaEn": "SIEM-lite log analyzer detecting brute force, scans and injection attempts locally.",
+  "preview": "https://murtaza-omr.github.io/security-log-radar/",
+  "repo": "https://github.com/Murtaza-omr/security-log-radar"
+ },
+ {
+  "date": "2026-12-16 00:00",
+  "field": "computer",
+  "ar": "مخطّط RAID والتخزين",
+  "en": "RAID & Storage Planner",
+  "ideaAr": "سعة فعلية/كفاءة/تحمّل أعطال/زمن إعادة بناء/كلفة لكل TB/مخاطر AFR وURE/طاقة + مقارنة RAID 0/1/5/6/10/50/60 وRAIDZ1/2/3 على نفس الأقراص",
+  "ideaEn": "Usable capacity, fault tolerance, rebuild time, cost and risk across RAID levels.",
+  "preview": "https://murtaza-omr.github.io/raid-storage-planner/",
+  "repo": "https://github.com/Murtaza-omr/raid-storage-planner"
+ },
+ {
+  "date": "2026-12-16",
+  "field": "computer",
+  "ar": "دليل Zeus لتثبيت التطبيقات",
+  "en": "Zeus Sideloading Guide",
+  "ideaAr": "صفحة تعريف أصلية بـ Zeus (تطوير فريق Zeus) أعدّها المبرمج مرتضى: طرق التثبيت والمتطلبات والأمان.",
+  "ideaEn": "An original guide to Zeus (developed by the Zeus team), prepared by Programmer Mortada: install methods, requirements and safety.",
+  "preview": "https://murtaza-omr.github.io/zeus-sideloading-guide/",
+  "repo": "https://github.com/Murtaza-omr/zeus-sideloading-guide"
+ },
+ {
+  "date": "2026-12-15 22:00",
+  "field": "ai",
+  "ar": "مختبر الشبكات العصبية التفاعلي",
+  "en": "Neural Network Playground",
+  "ideaAr": "شبكة عصبية حقيقية بالانتشار الخلفي بالمتصفح: 6 مجموعات بيانات/بنية حتى 4 طبقات/خصائص/حد قرار حي/لوحة تحكم/مصفوفة التباس/تصدير نموذج",
+  "ideaEn": "A real neural network with backpropagation, live decision boundary and export.",
+  "preview": "https://murtaza-omr.github.io/neural-network-playground/",
+  "repo": "https://github.com/Murtaza-omr/neural-network-playground"
+ },
+ {
+  "date": "2026-12-15 20:00",
+  "field": "drone",
+  "ar": "محلّل سجلات طيران المسيّرات وصحة البطارية",
+  "en": "Drone Flight Log & Battery Health Analyzer",
+  "ideaAr": "تحليل CSV حقيقي: مسار GPS/مسافة Haversine/ارتفاع/سرعة/استهلاك بطارية/تنبيهات سلامة + سجل طيران + صحة بطارية + فحص قبل الإقلاع",
+  "ideaEn": "Analyze drone flight CSV logs: GPS path, distance, battery health and safety alerts.",
+  "preview": "https://murtaza-omr.github.io/drone-flight-log-analyzer/",
+  "repo": "https://github.com/Murtaza-omr/drone-flight-log-analyzer"
+ },
+ {
+  "date": "2026-12-15 18:00",
+  "field": "python",
+  "ar": "استوديو جودة كود بايثون",
+  "en": "Python Code Quality Studio",
+  "ideaAr": "تحليل حقيقي لجودة كود بايثون بالمتصفح: درجة صحة/تعقيد دوري/قابلية صيانة/مخاطر أمنية + سكربت code_quality.py بـAST",
+  "ideaEn": "Real Python code-quality analysis: health score, complexity, maintainability, security risks.",
+  "preview": "https://murtaza-omr.github.io/python-code-quality-studio/",
+  "repo": "https://github.com/Murtaza-omr/python-code-quality-studio"
+ },
+ {
+  "date": "2026-12-15 16:00",
+  "field": "cyber",
+  "ar": "حارس مصادقة البريد الإلكتروني",
+  "en": "Email Auth Guardian",
+  "ideaAr": "فحص حي SPF/DKIM/DMARC عبر DNS-over-HTTPS + تحليل ترويسات وكشف انتحال + تحليل تقارير DMARC XML + منشئ سجلات",
+  "ideaEn": "Live SPF/DKIM/DMARC checks, header analysis and anti-spoofing record builder.",
+  "preview": "https://murtaza-omr.github.io/email-auth-guardian/",
+  "repo": "https://github.com/Murtaza-omr/email-auth-guardian"
+ },
+ {
+  "date": "2026-12-15 14:00",
+  "field": "computer",
+  "ar": "مخطط راك السيرفرات المنزلي",
+  "en": "Homelab Rack Planner",
+  "ideaAr": "أجهزة حقيقية يدخلها المستخدم + حساب حمل/قاطع/تكلفة كهرباء/حرارة BTU/هواء CFM/زمن UPS + منظر راك وتنبيهات",
+  "ideaEn": "Plan a homelab rack: load, breaker, power cost, heat, airflow and UPS runtime.",
+  "preview": "https://murtaza-omr.github.io/homelab-rack-planner/",
+  "repo": "https://github.com/Murtaza-omr/homelab-rack-planner"
+ },
+ {
+  "date": "2026-12-15 12:00",
+  "field": "ai",
+  "ar": "مختبر التعلّم الآلي بدون كود",
+  "en": "No-Code ML Lab",
+  "ideaAr": "رفع CSV وتدريب 4 نماذج حقيقية بالمتصفح",
+  "ideaEn": "Upload a CSV and train four real ML models in the browser, compare and export.",
+  "preview": "https://murtaza-omr.github.io/no-code-ml-lab/",
+  "repo": "https://github.com/Murtaza-omr/no-code-ml-lab"
+ },
+ {
+  "date": "2026-12-15",
+  "field": "python",
+  "ar": "رادار الثلاجة والمخزن",
+  "en": "Fridge & Pantry Radar",
+  "ideaAr": "تتبّع صلاحية أكل الثلاجة/المجمّدة/المخزن + تنبيه قبل الانتهاء + قائمة تسوّق",
+  "ideaEn": "Track fridge, freezer and pantry expiry dates with alerts and a shopping list.",
+  "preview": "https://murtaza-omr.github.io/fridge-pantry-radar/",
+  "repo": "https://github.com/Murtaza-omr/fridge-pantry-radar"
+ },
+ {
+  "date": "2026-12-15",
+  "field": "ai",
+  "ar": "رادار الكاميرا",
+  "en": "Camera Radar",
+  "ideaAr": "رصد حركة حقيقي بكاميرا الجهاز: التقاط الأجسام المتحركة فقط وتنبيه فوري وتصنيف COCO-SSD.",
+  "ideaEn": "Real camera motion detection: captures only moving bodies with instant alerts and COCO-SSD labels.",
+  "preview": "https://murtaza-omr.github.io/camera-radar/",
+  "repo": "https://github.com/Murtaza-omr/camera-radar"
+ }
+];
+const FIELDS=['cyber','python','drone','ai','computer'];
+const COLORS={cyber:'#38e1ff',python:'#ffc24d',drone:'#3dff9e',ai:'#ff5ad2',computer:'#8a7dff'};
+const T={
+ar:{dir:'rtl',brand:'المبرمج مرتضى',langBtn:'English',h1:'المبرمج مرتضى<br><span class="grad">10 مشاريع حقيقية كل يوم</span>',sub:'مهندس برمجيات وأمن سيبراني 🛡️ أبني وأنشر كل يوم 10 مشاريع حقيقية: أمن سيبراني، بايثون، هندسة طائرات مسيّرة، ذكاء اصطناعي، وهندسة كمبيوتر — كل مشروع بلوحة تحكم حقيقية ومساعد صابونة AI 🔴 ويُختبر قبل النشر.',cta1:'تصفّح المشاريع 🚀',cta2:'منصة صابونة AI 🔴',cta3:'قناة يوتيوب ▶️',dash:'لوحة التحكم — أرقام حقيقية من بيانات المشاريع',gallery:'معرض المشاريع',follow:'تابعني',sabounaLink:'صابونة AI<small>منصة الذكاء الاصطناعي</small>',footer:'© المبرمج مرتضى / Programmer Mortada — مشاريع حقيقية، لا محاكاة ولا عروض وهمية.<br>صُنع بواسطة صابونة AI 🔴',assistant:'صابونة AI',send:'إرسال',search:'ابحث عن مشروع…',all:'الكل',total:'مشروع منشور',fields:'مجالات',perDay:'مشاريع كل يوم',latest:'أحدث مشروع:',preview:'▶ تجربة حية',repo:'الكود',empty:'لا توجد مشاريع مطابقة لبحثك.',hello:'أهلاً! أنا صابونة AI 🔴 اسألني عن مرتضى أو مشاريعه، أو أي سؤال عام.',thinking:'صابونة تفكّر…',unavailable:'عذراً، صابونة غير متاحة حالياً. جرّب بعد قليل.',field:{cyber:'🛡️ أمن سيبراني',python:'🐍 بايثون',drone:'🚁 مسيّرات',ai:'🧠 ذكاء اصطناعي',computer:'💻 هندسة كمبيوتر'},quick:['من هو مرتضى؟','كم مشروع نشر؟','ما أحدث مشروع؟','ما هي صابونة؟']},
+en:{dir:'ltr',brand:'Programmer Mortada',langBtn:'العربية',h1:'Programmer Mortada<br><span class="grad">10 Real Projects Every Day</span>',sub:'Software Engineer & Cybersecurity 🛡️ I build and publish 10 real projects every day: cybersecurity, Python, drone engineering, AI engineering, and computer engineering — each with a real dashboard and the Sabouna AI assistant 🔴, tested before publishing.',cta1:'Browse Projects 🚀',cta2:'Sabouna AI Platform 🔴',cta3:'YouTube Channel ▶️',dash:'Dashboard — real numbers from project data',gallery:'Project Gallery',follow:'Follow Me',sabounaLink:'Sabouna AI<small>AI platform</small>',footer:'© Programmer Mortada / المبرمج مرتضى — real projects, no simulations, no fake demos.<br>Built with Sabouna AI 🔴',assistant:'Sabouna AI',send:'Send',search:'Search projects…',all:'All',total:'Published projects',fields:'Fields',perDay:'Projects per day',latest:'Latest project:',preview:'▶ Live Demo',repo:'Code',empty:'No projects match your search.',hello:'Hi! I am Sabouna AI 🔴 Ask me about Mortada or his projects, or any general question.',thinking:'Sabouna is thinking…',unavailable:'Sorry, Sabouna is currently unavailable. Please try again shortly.',field:{cyber:'🛡️ Cybersecurity',python:'🐍 Python',drone:'🚁 Drones',ai:'🧠 AI Engineering',computer:'💻 Computer Eng.'},quick:['Who is Mortada?','How many projects?','Latest project?','What is Sabouna?']}
+};
+let lang=localStorage.getItem('mortada-lang')||'ar', filter='all', history=[];
+const $=s=>document.querySelector(s);
+function counts(){const c={};FIELDS.forEach(f=>c[f]=PROJECTS.filter(p=>p.field===f).length);return c}
+function applyLang(){
+  const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=t.dir;
+  document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=t[e.dataset.i]||'');
+  $('#langBtn').textContent=t.langBtn;$('#q').placeholder=t.search;$('#qin').placeholder=t.search;
+  $('#filters').innerHTML=['all',...FIELDS].map(f=>`<button class="chip ${filter===f?'on':''}" onclick="setFilter('${f}')">${f==='all'?t.all:t.field[f]}</button>`).join('');
+  $('#quick').innerHTML=t.quick.map(q=>`<button onclick="quickAsk(this.textContent)">${q}</button>`).join('');
+  dash();render();
+}
+function toggleLang(){lang=lang==='ar'?'en':'ar';localStorage.setItem('mortada-lang',lang);applyLang()}
+function setFilter(f){filter=f;applyLang()}
+function dash(){
+  const t=T[lang],c=counts(),latest=[...PROJECTS].sort((a,b)=>b.date.localeCompare(a.date))[0];
+  $('#stats').innerHTML=`<div class="stat"><b data-n="${PROJECTS.length}">0</b><span>${t.total}</span></div>
+  <div class="stat"><b data-n="5">0</b><span>${t.fields}</span></div>
+  <div class="stat"><b data-n="10">0</b><span>${t.perDay}</span></div>
+  <div class="stat"><b data-n="${c.cyber+c.ai}">0</b><span>${t.field.cyber} + ${t.field.ai}</span></div>`;
+  document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n;let v=0;const iv=setInterval(()=>{v+=Math.max(1,Math.ceil(n/28));if(v>=n){v=n;clearInterval(iv)}el.textContent=v},34)});
+  const max=Math.max(...Object.values(c));
+  $('#bars').innerHTML=FIELDS.map(f=>`<div class="bar"><span>${t.field[f]}</span><div class="track"><div class="fill" style="background:${COLORS[f]}" data-w="${c[f]/max*100}"></div></div><b>${c[f]}</b></div>`).join('');
+  requestAnimationFrame(()=>document.querySelectorAll('.fill').forEach(e=>e.style.width=e.dataset.w+'%'));
+  $('#latest').innerHTML=`${t.latest} <a href="${latest.preview}" target="_blank" rel="noopener">${lang==='ar'?latest.ar:latest.en}</a> · ${latest.date.slice(0,10)}`;
+}
+function render(){
+  const t=T[lang],q=($('#q').value||'').toLowerCase().trim();
+  const list=[...PROJECTS].sort((a,b)=>b.date.localeCompare(a.date))
+    .filter(p=>filter==='all'||p.field===filter)
+    .filter(p=>!q||(p.ar+p.en+p.ideaAr+p.ideaEn).toLowerCase().includes(q));
+  $('#grid').innerHTML=list.map((p,i)=>`<article class="card" style="animation-delay:${Math.min(i*40,400)}ms">
+    <span class="tag">${t.field[p.field]}</span><span class="date"> ${p.date.slice(0,10)}</span>
+    <h3>${lang==='ar'?p.ar:p.en}</h3><div class="en">${lang==='ar'?p.en:p.ar}</div>
+    <p>${lang==='ar'?p.ideaAr:p.ideaEn}</p>
+    <div class="links"><a href="${p.preview}" target="_blank" rel="noopener">${t.preview}</a><a class="repo" href="${p.repo}" target="_blank" rel="noopener">${t.repo}</a></div>
+  </article>`).join('');
+  $('#empty').style.display=list.length?'none':'block';$('#empty').textContent=t.empty;
+}
+/* Sabouna eyes follow pointer/touch */
+function moveEyes(x,y){document.querySelectorAll('.eye').forEach(e=>{const r=e.getBoundingClientRect(),dx=x-(r.left+r.width/2),dy=y-(r.top+r.height/2),a=Math.atan2(dy,dx),d=Math.min(3,Math.hypot(dx,dy)/40);e.style.setProperty('--x',Math.cos(a)*d+'px');e.firstChild;e.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`})}
+addEventListener('pointermove',e=>moveEyes(e.clientX,e.clientY));
+addEventListener('touchmove',e=>moveEyes(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+/* Assistant */
+function togglePanel(){$('#panel').classList.toggle('open');if($('#panel').classList.contains('open')&&!$('#msgs').children.length)addMsg(T[lang].hello)}
+function addMsg(txt,me){const d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=txt;$('#msgs').appendChild(d);$('#msgs').scrollTop=1e6;return d}
+function localAnswer(q){
+  const c=counts(),latest=[...PROJECTS].sort((a,b)=>b.date.localeCompare(a.date))[0],s=q.toLowerCase();
+  if(/مرتضى|mortada|من هو|who/.test(s))return lang==='ar'?'المبرمج مرتضى مهندس برمجيات وأمن سيبراني، يبني 10 مشاريع حقيقية كل يوم وينشرها على GitHub ويوتيوب، وهو صانع منصة صابونة AI 🔴':'Programmer Mortada is a software engineer & cybersecurity specialist who builds 10 real projects every day, publishes them on GitHub and YouTube, and created the Sabouna AI platform 🔴';
+  if(/كم|عدد|how many|count/.test(s))return lang==='ar'?`نشر مرتضى ${PROJECTS.length} مشروعاً حتى الآن: ${FIELDS.map(f=>T.ar.field[f]+' '+c[f]).join('، ')}.`:`Mortada has published ${PROJECTS.length} projects so far: ${FIELDS.map(f=>T.en.field[f]+' '+c[f]).join(', ')}.`;
+  if(/أحدث|اخر|آخر|latest|newest/.test(s))return (lang==='ar'?`أحدث مشروع: ${latest.ar} — جرّبه: `:`Latest project: ${latest.en} — try it: `)+latest.preview;
+  if(/صابونة|sabouna/.test(s))return lang==='ar'?'صابونة AI منصة ذكاء اصطناعي صنعها المبرمج مرتضى: محادثة وبناء مواقع وأدوات حقيقية. جرّبها: https://sabouna-ai-production.up.railway.app':'Sabouna AI is an AI platform created by Programmer Mortada: chat, website building and real tools. Try it: https://sabouna-ai-production.up.railway.app';
+  const hit=PROJECTS.find(p=>s.includes(p.en.toLowerCase().split(' ')[0])&&p.en.length>3&&s.length>3&&p.en.toLowerCase().includes(s.replace(/[؟?]/g,'').trim()));
+  if(hit)return (lang==='ar'?hit.ar+' — '+hit.ideaAr+' جرّبه: ':hit.en+' — '+hit.ideaEn+' Try it: ')+hit.preview;
+  return null;
+}
+async function ask(e){e.preventDefault();const inp=$('#qin'),q=inp.value.trim();if(!q)return false;inp.value='';addMsg(q,true);await answer(q);return false}
+function quickAsk(q){addMsg(q,true);answer(q)}
+async function answer(q){
+  const local=localAnswer(q);if(local){addMsg(local);history.push({role:'user',content:q},{role:'assistant',content:local});return}
+  const wait=addMsg(T[lang].thinking);
+  try{
+    const r=await fetch('https://sabouna-ai-production.up.railway.app/api/assistant/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,project:'Mortada personal website',lang,history:history.slice(-10)})});
+    const d=await r.json().catch(()=>({}));
+    wait.textContent=r.ok&&d.reply?d.reply:(d.error||T[lang].unavailable);
+    if(r.ok&&d.reply)history.push({role:'user',content:q},{role:'assistant',content:d.reply});
+  }catch(_){wait.textContent=T[lang].unavailable}
+}
+applyLang();
+</script>
+</body>
+</html>
