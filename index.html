@@ -3,128 +3,182 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>المبرمج مرتضى | Programmer Mortada — مشاريع حقيقية كل يوم</title>
-<meta name="description" content="الموقع الشخصي للمبرمج مرتضى — مهندس برمجيات وأمن سيبراني. 10 مشاريع حقيقية كل يوم: أمن سيبراني، بايثون، مسيّرات، ذكاء اصطناعي، هندسة كمبيوتر. Programmer Mortada — software engineer & cybersecurity, 10 real projects every day.">
-<link rel="icon" href="assets/sabouna-icon.png">
+<title>منصة المبرمج مرتضى | Mortada Platform — مشاريع حقيقية كل يوم</title>
+<meta name="description" content="منصة المبرمج مرتضى — المنصة الرسمية لمرتضى، مهندس برمجيات وأمن سيبراني: 10 مشاريع حقيقية كل يوم في الأمن السيبراني وبايثون والمسيّرات والذكاء الاصطناعي وهندسة الكمبيوتر. Mortada Platform — the official platform of Programmer Mortada, software engineer & cybersecurity: 10 real projects every day.">
+<meta property="og:title" content="منصة المبرمج مرتضى | Mortada Platform">
+<meta property="og:description" content="المنصة الرسمية للمبرمج مرتضى — مهندس برمجيات وأمن سيبراني، 10 مشاريع حقيقية كل يوم. Official platform of Programmer Mortada — 10 real projects every day.">
+<meta property="og:url" content="https://murtaza-omr.github.io/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338e1ff'/%3E%3Cstop offset='.55' stop-color='%238a7dff'/%3E%3Cstop offset='1' stop-color='%23ff2e3e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%23070b1a'/%3E%3Cpath d='M22 74V28l28 30 28-30v46' fill='none' stroke='url(%23g)' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#070b1a;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.13);--txt:#f2f5ff;--mut:#a7b2d4;--red:#ff2e3e;--gold:#ffc24d;--cy:#38e1ff;--gr:#3dff9e}
+:root{--bg:#05081a;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.13);--txt:#f2f5ff;--mut:#a7b2d4;--red:#ff2e3e;--gold:#ffc24d;--cy:#38e1ff;--gr:#3dff9e;--vi:#8a7dff;--pk:#ff5ad2}
+html{scroll-behavior:smooth}
 body{font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden;min-height:100vh}
-.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;z-index:0;animation:drift 14s ease-in-out infinite alternate}
-.o1{width:420px;height:420px;background:#5b1030;top:-120px;inset-inline-start:-100px}
-.o2{width:380px;height:380px;background:#0b2a5e;bottom:-100px;inset-inline-end:-80px;animation-delay:-6s}
-@keyframes drift{to{transform:translate(60px,40px) scale(1.15)}}
-.wrap{position:relative;z-index:1;max-width:1180px;margin:auto;padding:18px 16px 90px}
-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800}
-.ball{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ff8a8a,#ff2e3e 45%,#b3001b);position:relative;box-shadow:0 6px 24px rgba(255,46,62,.55);flex:none;animation:bob 3s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-5px)}}
-.eye{position:absolute;top:17px;width:9px;height:13px;background:#fff;border-radius:50%}
-.eye::after{content:'';position:absolute;inset:3px 2px;background:#111;border-radius:50%;transition:transform .12s}
-.eye.l{inset-inline-start:12px}.eye.r{inset-inline-end:12px}
+#net{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.75}
+.mesh{position:fixed;inset:-25%;z-index:0;pointer-events:none;filter:blur(70px);opacity:.55;
+ background:
+  radial-gradient(42% 42% at 18% 22%,rgba(56,225,255,.5),transparent 70%),
+  radial-gradient(38% 38% at 82% 18%,rgba(138,125,255,.55),transparent 70%),
+  radial-gradient(40% 40% at 72% 82%,rgba(255,46,62,.42),transparent 70%),
+  radial-gradient(34% 34% at 22% 85%,rgba(61,255,158,.32),transparent 70%);
+ animation:mesh 18s ease-in-out infinite alternate}
+@keyframes mesh{to{transform:rotate(7deg) scale(1.14) translate(3%,-2%)}}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:auto;padding:16px 16px 100px}
+nav{position:sticky;top:10px;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:rgba(8,12,34,.66);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(16px)}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900;line-height:1.25}
+.logo small{display:block;color:var(--mut);font-weight:600;font-size:11px;letter-spacing:.14em}
+.mark{width:48px;height:48px;flex:none;filter:drop-shadow(0 6px 18px rgba(138,125,255,.55))}
+.mark path{stroke-dasharray:190;stroke-dashoffset:190;animation:draw 2.4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.navlinks{display:flex;gap:14px;align-items:center}
+.navlinks a{color:var(--mut);text-decoration:none;font-weight:700;font-size:14px;transition:color .2s}
+.navlinks a:hover{color:#fff}
 button{font:inherit;cursor:pointer}
-.lang{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:700;backdrop-filter:blur(8px)}
-.lang:hover{border-color:var(--red)}
-.hero{text-align:center;padding:44px 10px 26px;animation:rise .8s ease both}
-@keyframes rise{from{opacity:0;transform:translateY(24px)}}
-.hero .ball{width:110px;height:110px;margin:0 auto 18px}
-.hero-photo{margin:0 auto 20px;max-width:300px}
-.hero-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:26px;border:2px solid rgba(255,46,62,.55);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 8px rgba(255,46,62,.08);display:block}
-.hero-photo figcaption{margin-top:12px;font-weight:800;line-height:1.7}
-.hero-photo figcaption small{display:block;color:var(--mut);font-weight:600}
-.hero .eye{top:42px;width:20px;height:30px}.hero .eye.l{inset-inline-start:28px}.hero .eye.r{inset-inline-end:28px}
-h1{font-size:clamp(30px,6vw,54px);line-height:1.25}
-h1 .grad{background:linear-gradient(90deg,#ff5a5a,var(--gold),var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--mut);font-size:clamp(15px,2.6vw,19px);margin:12px auto;max-width:760px;line-height:1.9}
-.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-.cta a{text-decoration:none;color:#fff;font-weight:800;padding:12px 24px;border-radius:999px;background:linear-gradient(135deg,#ff2e3e,#c4001d);box-shadow:0 8px 26px rgba(255,46,62,.4);transition:transform .2s}
-.cta a.alt{background:var(--card);border:1px solid var(--line);box-shadow:none}
-.cta a:hover{transform:translateY(-3px)}
-.glass{background:var(--card);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(14px);padding:20px;margin:22px 0;animation:rise .8s .15s ease both}
-.glass h2{font-size:21px;margin-bottom:14px;display:flex;align-items:center;gap:9px}
-.pulse{width:11px;height:11px;border-radius:50%;background:var(--gr);box-shadow:0 0 0 0 rgba(61,255,158,.6);animation:pl 1.8s infinite}
+.lang{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:800}
+.lang:hover{border-color:var(--cy)}
+.hero{text-align:center;padding:64px 10px 30px}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:800;color:var(--mut)}
+.pulse{width:10px;height:10px;border-radius:50%;background:var(--gr);box-shadow:0 0 0 0 rgba(61,255,158,.6);animation:pl 1.8s infinite}
 @keyframes pl{70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{font-size:clamp(34px,7vw,64px);line-height:1.22;margin-top:20px;font-weight:950}
+h1 .grad{background:linear-gradient(90deg,var(--cy),var(--vi),var(--pk),var(--gold),var(--cy));background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:260% 0}}
+.sub{color:var(--mut);font-size:clamp(15px,2.6vw,19px);margin:16px auto;max-width:800px;line-height:1.95}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.cta a{text-decoration:none;color:#fff;font-weight:850;padding:13px 26px;border-radius:999px;background:linear-gradient(135deg,#2563eb,#8a7dff);box-shadow:0 10px 30px rgba(99,102,241,.45);transition:transform .2s,box-shadow .2s}
+.cta a.alt{background:rgba(255,255,255,.06);border:1px solid var(--line);box-shadow:none}
+.cta a:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(99,102,241,.5)}
+.marquee{margin:34px -16px 4px;overflow:hidden;border-block:1px solid var(--line);background:rgba(255,255,255,.035);padding:12px 0;direction:ltr}
+.marquee .track{display:flex;gap:44px;width:max-content;animation:mq 26s linear infinite;font-weight:900;letter-spacing:.06em;color:var(--mut);white-space:nowrap}
+.marquee b{color:#fff}
+@keyframes mq{to{transform:translateX(-50%)}}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(14px);padding:22px;margin:22px 0}
+.glass h2{font-size:22px;margin-bottom:15px;display:flex;align-items:center;gap:10px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.stat{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
-.stat b{font-size:34px;display:block;background:linear-gradient(180deg,#fff,#9fd8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;transition:transform .25s,border-color .25s}
+.stat:hover{transform:translateY(-4px);border-color:rgba(56,225,255,.55)}
+.stat b{font-size:36px;display:block;background:linear-gradient(180deg,#fff,#9fd8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{color:var(--mut);font-size:13px}
-.bars{margin-top:16px;display:grid;gap:9px}
-.bar{display:grid;grid-template-columns:130px 1fr 34px;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
-.track{height:12px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
-.fill{height:100%;border-radius:99px;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
-.latest{margin-top:14px;color:var(--mut);font-size:14px}.latest a{color:var(--cy);font-weight:700;text-decoration:none}
+.bars{margin-top:18px;display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:140px 1fr 34px;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
+.trackbar{height:12px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+.fill{height:100%;border-radius:99px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.latest{margin-top:15px;color:var(--mut);font-size:14px}.latest a{color:var(--cy);font-weight:800;text-decoration:none}
+.biz{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+@media(max-width:820px){.biz{grid-template-columns:1fr}.navlinks a{display:none}}
+.kv{display:grid;gap:0}
+.kv div{display:flex;justify-content:space-between;gap:16px;padding:12px 2px;border-bottom:1px dashed rgba(255,255,255,.12);font-size:14.5px}
+.kv div:last-child{border-bottom:none}
+.kv span{color:var(--mut);font-weight:700;flex:none}
+.kv b{text-align:end}
+.kv a{color:var(--cy);text-decoration:none}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.svc{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:18px;padding:18px;transition:transform .25s,border-color .25s}
+.svc:hover{transform:translateY(-5px) rotate(-.4deg);border-color:rgba(255,194,77,.6)}
+.svc .ic{font-size:30px;display:inline-block;animation:bob 3.2s ease-in-out infinite}
+.svc h3{margin:10px 0 6px;font-size:16.5px}
+.svc p{color:var(--mut);font-size:13.5px;line-height:1.85}
+@keyframes bob{50%{transform:translateY(-6px) rotate(4deg)}}
 .tools{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:8px 0 16px}
-.chip{background:var(--card);border:1px solid var(--line);color:var(--txt);padding:9px 17px;border-radius:999px;font-weight:700;transition:.2s}
-.chip:hover{transform:translateY(-2px)}.chip.on{background:linear-gradient(135deg,#ff2e3e,#c4001d);border-color:transparent}
-#q{flex:1;min-width:180px;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:999px;color:var(--txt);padding:11px 18px;font:inherit}
-#q:focus{outline:2px solid var(--red)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;backdrop-filter:blur(10px);transition:transform .25s,border-color .25s;animation:rise .5s ease both}
-.card:hover{transform:translateY(-5px);border-color:rgba(255,46,62,.6)}
-.card .tag{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border-radius:99px;background:rgba(56,225,255,.14);color:var(--cy)}
+.chip{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--txt);padding:9px 17px;border-radius:999px;font-weight:800;transition:.2s}
+.chip:hover{transform:translateY(-2px)}.chip.on{background:linear-gradient(135deg,#2563eb,#8a7dff);border-color:transparent}
+#q{flex:1;min-width:180px;background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:999px;color:var(--txt);padding:12px 18px;font:inherit}
+#q:focus{outline:2px solid var(--cy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;perspective:900px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:19px;backdrop-filter:blur(10px);transition:border-color .25s;transform-style:preserve-3d;will-change:transform;overflow:hidden}
+.card::before{content:'';position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(138,125,255,.22),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:rgba(138,125,255,.65)}
+.card:hover::before{opacity:1}
+.card .tag{display:inline-block;font-size:12px;font-weight:850;padding:4px 11px;border-radius:99px;background:rgba(56,225,255,.14);color:var(--cy)}
 .card h3{margin:11px 0 4px;font-size:18px;line-height:1.5}
-.card .en{color:var(--mut);font-size:13px;direction:ltr;text-align:start}
+.card .en{color:var(--mut);font-size:13px}
 .card p{color:var(--mut);font-size:14px;line-height:1.85;margin:9px 0 13px;min-height:52px}
 .card .date{font-size:12px;color:#7d89ad}
-.links{display:flex;gap:8px;margin-top:12px}
-.links a{flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:13px;padding:10px;border-radius:12px;color:#fff;background:linear-gradient(135deg,#ff2e3e,#c4001d)}
+.links{display:flex;gap:8px;margin-top:12px;position:relative}
+.links a{flex:1;text-align:center;text-decoration:none;font-weight:850;font-size:13px;padding:11px;border-radius:12px;color:#fff;background:linear-gradient(135deg,#2563eb,#8a7dff)}
 .links a.repo{background:rgba(255,255,255,.09);border:1px solid var(--line)}
 .empty{text-align:center;color:var(--mut);padding:40px}
-.social{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.social a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--txt);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:16px;padding:16px;font-weight:800;transition:.2s}
-.social a:hover{transform:translateY(-3px);border-color:var(--gold)}
+.social{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}
+.social a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--txt);background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:17px;padding:16px;font-weight:850;transition:.22s}
+.social a:hover{transform:translateY(-4px);border-color:var(--gold)}
 .social small{display:block;color:var(--mut);font-weight:400;margin-top:2px}
-.ic{font-size:26px;animation:bob 3.4s ease-in-out infinite}
-footer{text-align:center;color:var(--mut);padding:26px;font-size:14px;line-height:2}
+.social .ic{font-size:26px;animation:bob 3.4s ease-in-out infinite}
+footer{text-align:center;color:var(--mut);padding:28px;font-size:14px;line-height:2}
+/* Sabouna assistant — inside the platform only */
+.ball{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ff8a8a,#ff2e3e 45%,#b3001b);position:relative;box-shadow:0 6px 24px rgba(255,46,62,.55);flex:none;animation:bob 3s ease-in-out infinite}
+.eye{position:absolute;top:17px;width:9px;height:13px;background:#fff;border-radius:50%}
+.eye::after{content:'';position:absolute;inset:3px 2px;background:#111;border-radius:50%}
+.eye.l{inset-inline-start:12px}.eye.r{inset-inline-end:12px}
 #fab{position:fixed;bottom:20px;inset-inline-end:20px;z-index:50;border:none;background:none}
-#fab .ball{width:66px;height:66px}#fab .eye{top:24px;width:12px;height:17px}#fab .eye.l{inset-inline-start:17px}#fab .eye.r{inset-inline-end:17px}
-#panel{position:fixed;bottom:98px;inset-inline-end:16px;z-index:50;width:min(370px,calc(100vw - 32px));background:rgba(13,18,40,.96);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(16px);display:none;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)}
-#panel.open{display:flex;animation:rise .35s ease both}
-#panel header{padding:14px 16px;font-weight:800;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+#fab .ball{width:68px;height:68px}#fab .eye{top:25px;width:12px;height:18px}#fab .eye.l{inset-inline-start:18px}#fab .eye.r{inset-inline-end:18px}
+#fab .tagfab{position:absolute;bottom:-4px;inset-inline-start:50%;transform:translateX(50%);background:rgba(8,12,34,.9);border:1px solid var(--line);color:#fff;font-size:10.5px;font-weight:850;border-radius:99px;padding:2px 9px;white-space:nowrap}
+[dir=ltr] #fab .tagfab{transform:translateX(-50%)}
+#panel{position:fixed;bottom:104px;inset-inline-end:16px;z-index:50;width:min(375px,calc(100vw - 32px));background:rgba(13,18,40,.97);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(16px);display:none;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.65);transform-origin:bottom center}
+#panel.open{display:flex;animation:pop .38s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.94)}}
+#panel header{padding:14px 16px;font-weight:850;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
 #panel header button{background:none;border:none;color:var(--mut);font-size:18px}
 #msgs{padding:14px;display:grid;gap:9px;max-height:320px;overflow:auto;font-size:14px;line-height:1.8}
-.m{padding:10px 13px;border-radius:14px;background:rgba(255,255,255,.07)}
+.m{padding:10px 13px;border-radius:14px;background:rgba(255,255,255,.07);animation:pop .3s ease both}
 .m.me{background:rgba(255,46,62,.22);justify-self:end}
 .quick{display:flex;gap:7px;flex-wrap:wrap;padding:0 14px 10px}
 .quick button{background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--txt);border-radius:99px;padding:6px 12px;font-size:12px}
 #ask{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
-#ask input{flex:1;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:10px 12px;font:inherit}
-#ask button{background:linear-gradient(135deg,#ff2e3e,#c4001d);border:none;color:#fff;border-radius:12px;padding:10px 16px;font-weight:800}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#ask input{flex:1;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:10px 12px;font:inherit;min-width:0}
+#ask button{background:linear-gradient(135deg,#ff2e3e,#c4001d);border:none;color:#fff;border-radius:12px;padding:10px 16px;font-weight:850}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="orb o1"></div><div class="orb o2"></div>
+<div class="mesh"></div><canvas id="net" aria-hidden="true"></canvas>
 <div class="wrap">
 <nav>
-  <div class="logo"><div class="ball"><span class="eye l"></span><span class="eye r"></span></div><span data-i="brand"></span></div>
-  <button class="lang" id="langBtn" onclick="toggleLang()"></button>
+  <div class="logo">
+    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38e1ff"/><stop offset=".55" stop-color="#8a7dff"/><stop offset="1" stop-color="#ff2e3e"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="rgba(255,255,255,.06)"/><path d="M22 74V28l28 30 28-30v46" fill="none" stroke="url(#mg)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span><span data-i="brand"></span><small>MORTADA PLATFORM</small></span>
+  </div>
+  <div class="navlinks">
+    <a href="#dash" data-i="navDash"></a><a href="#business" data-i="navBiz"></a><a href="#projects" data-i="navProj"></a><a href="#contact" data-i="navContact"></a>
+    <button class="lang" id="langBtn" onclick="toggleLang()"></button>
+  </div>
 </nav>
 
 <section class="hero">
-  <figure class="hero-photo">
-    <img src="assets/mortada.jpg?v=2" alt="المبرمج مرتضى / Programmer Mortada" width="800" height="1000">
-    <figcaption><span data-i="photoCap"></span><small data-i="photoSub"></small></figcaption>
-  </figure>
-  <div class="ball"><span class="eye l"></span><span class="eye r"></span></div>
+  <span class="badge"><span class="pulse"></span><span data-i="badge"></span></span>
   <h1 data-i="h1"></h1>
   <p class="sub" data-i="sub"></p>
   <div class="cta">
     <a href="#projects" data-i="cta1"></a>
-    <a class="alt" href="https://sabouna-ai-production.up.railway.app" target="_blank" rel="noopener" data-i="cta2"></a>
+    <a class="alt" href="#business" data-i="cta2"></a>
     <a class="alt" href="https://www.youtube.com/@MortadaDailyProjects" target="_blank" rel="noopener" data-i="cta3"></a>
   </div>
 </section>
 
-<section class="glass" id="dash">
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+<section class="glass reveal" id="dash">
   <h2><span class="pulse"></span><span data-i="dash"></span></h2>
   <div class="stats" id="stats"></div>
   <div class="bars" id="bars"></div>
   <p class="latest" id="latest"></p>
 </section>
 
+<section class="glass reveal" id="business">
+  <h2>🏢 <span data-i="bizTitle"></span></h2>
+  <div class="biz">
+    <div class="kv" id="bizKv"></div>
+    <div>
+      <p class="sub" style="margin:0 0 14px;text-align:start" data-i="bizText"></p>
+      <div class="services" id="services"></div>
+    </div>
+  </div>
+</section>
+
 <section id="projects">
-  <div class="glass" style="margin-bottom:14px">
+  <div class="glass reveal" style="margin-bottom:14px">
     <h2>🚀 <span data-i="gallery"></span></h2>
     <div class="tools" id="filters"></div>
     <div class="tools"><input id="q" oninput="render()"></div>
@@ -133,7 +187,7 @@ footer{text-align:center;color:var(--mut);padding:26px;font-size:14px;line-heigh
   </div>
 </section>
 
-<section class="glass">
+<section class="glass reveal" id="contact">
   <h2>🔗 <span data-i="follow"></span></h2>
   <div class="social">
     <a href="https://github.com/Murtaza-omr" target="_blank" rel="noopener"><span class="ic">🐙</span><span>GitHub<small>Murtaza-omr</small></span></a>
@@ -142,16 +196,16 @@ footer{text-align:center;color:var(--mut);padding:26px;font-size:14px;line-heigh
     <a href="https://instagram.com/hd34" target="_blank" rel="noopener"><span class="ic">📸</span><span>Instagram<small>@hd34</small></span></a>
     <a href="tel:+17633422732"><span class="ic">📞</span><span><span data-i="phone1"></span><small dir="ltr">+17633422732</small></span></a>
     <a href="tel:+447576061496"><span class="ic">📱</span><span><span data-i="phone2"></span><small dir="ltr">+447576061496</small></span></a>
-    <a href="https://sabouna-ai-production.up.railway.app" target="_blank" rel="noopener"><span class="ic">🔴</span><span data-i="sabounaLink"></span></a>
+    <a href="https://sabouna-ai-production.up.railway.app" target="_blank" rel="noopener"><span class="ic">🔴</span><span data-i="productLink"></span></a>
   </div>
 </section>
 
 <footer data-i="footer"></footer>
 </div>
 
-<button id="fab" onclick="togglePanel()" aria-label="Sabouna AI"><div class="ball"><span class="eye l"></span><span class="eye r"></span></div></button>
+<button id="fab" onclick="togglePanel()" aria-label="Sabouna AI assistant"><div class="ball"><span class="eye l"></span><span class="eye r"></span></div><span class="tagfab" data-i="assistant"></span></button>
 <div id="panel">
-  <header><span>🔴 <span data-i="assistant"></span></span><button onclick="togglePanel()">✕</button></header>
+  <header><span>🔴 <span data-i="assistant"></span></span><button onclick="togglePanel()" aria-label="Close">✕</button></header>
   <div id="msgs"></div>
   <div class="quick" id="quick"></div>
   <form id="ask" onsubmit="return ask(event)"><input id="qin"><button data-i="send"></button></form>
@@ -504,11 +558,42 @@ const PROJECTS = [
 const FIELDS=['cyber','python','drone','ai','computer'];
 const COLORS={cyber:'#38e1ff',python:'#ffc24d',drone:'#3dff9e',ai:'#ff5ad2',computer:'#8a7dff'};
 const T={
-ar:{dir:'rtl',brand:'المبرمج مرتضى',langBtn:'English',h1:'المبرمج مرتضى<br><span class="grad">10 مشاريع حقيقية كل يوم</span>',sub:'مهندس برمجيات وأمن سيبراني 🛡️ أبني وأنشر كل يوم 10 مشاريع حقيقية: أمن سيبراني، بايثون، هندسة طائرات مسيّرة، ذكاء اصطناعي، وهندسة كمبيوتر — كل مشروع بلوحة تحكم حقيقية ومساعد صابونة AI 🔴 ويُختبر قبل النشر.',cta1:'تصفّح المشاريع 🚀',cta2:'منصة صابونة AI 🔴',cta3:'قناة يوتيوب ▶️',dash:'لوحة التحكم — أرقام حقيقية من بيانات المشاريع',gallery:'معرض المشاريع',follow:'تابعني وتواصل وياي',photoCap:'المبرمج مرتضى / Programmer Mortada',photoSub:'مهندس برمجيات وأمن سيبراني / Software Engineer & Cybersecurity',phone1:'الهاتف الأول',phone2:'الهاتف الثاني',sabounaLink:'صابونة AI<small>منصة الذكاء الاصطناعي</small>',footer:'© المبرمج مرتضى / Programmer Mortada — مشاريع حقيقية، لا محاكاة ولا عروض وهمية.<br>صُنع بواسطة صابونة AI 🔴',assistant:'صابونة AI',send:'إرسال',search:'ابحث عن مشروع…',all:'الكل',total:'مشروع منشور',fields:'مجالات',perDay:'مشاريع كل يوم',latest:'أحدث مشروع:',preview:'▶ تجربة حية',repo:'الكود',empty:'لا توجد مشاريع مطابقة لبحثك.',hello:'أهلاً! أنا صابونة AI 🔴 اسألني عن مرتضى أو مشاريعه، أو أي سؤال عام.',thinking:'صابونة تفكّر…',unavailable:'عذراً، صابونة غير متاحة حالياً. جرّب بعد قليل.',field:{cyber:'🛡️ أمن سيبراني',python:'🐍 بايثون',drone:'🚁 مسيّرات',ai:'🧠 ذكاء اصطناعي',computer:'💻 هندسة كمبيوتر'},quick:['من هو مرتضى؟','كم مشروع نشر؟','ما أحدث مشروع؟','ما هي صابونة؟']},
-en:{dir:'ltr',brand:'Programmer Mortada',langBtn:'العربية',h1:'Programmer Mortada<br><span class="grad">10 Real Projects Every Day</span>',sub:'Software Engineer & Cybersecurity 🛡️ I build and publish 10 real projects every day: cybersecurity, Python, drone engineering, AI engineering, and computer engineering — each with a real dashboard and the Sabouna AI assistant 🔴, tested before publishing.',cta1:'Browse Projects 🚀',cta2:'Sabouna AI Platform 🔴',cta3:'YouTube Channel ▶️',dash:'Dashboard — real numbers from project data',gallery:'Project Gallery',follow:'Follow & Contact Me',photoCap:'Programmer Mortada / المبرمج مرتضى',photoSub:'Software Engineer & Cybersecurity / مهندس برمجيات وأمن سيبراني',phone1:'Phone 1',phone2:'Phone 2',sabounaLink:'Sabouna AI<small>AI platform</small>',footer:'© Programmer Mortada / المبرمج مرتضى — real projects, no simulations, no fake demos.<br>Built with Sabouna AI 🔴',assistant:'Sabouna AI',send:'Send',search:'Search projects…',all:'All',total:'Published projects',fields:'Fields',perDay:'Projects per day',latest:'Latest project:',preview:'▶ Live Demo',repo:'Code',empty:'No projects match your search.',hello:'Hi! I am Sabouna AI 🔴 Ask me about Mortada or his projects, or any general question.',thinking:'Sabouna is thinking…',unavailable:'Sorry, Sabouna is currently unavailable. Please try again shortly.',field:{cyber:'🛡️ Cybersecurity',python:'🐍 Python',drone:'🚁 Drones',ai:'🧠 AI Engineering',computer:'💻 Computer Eng.'},quick:['Who is Mortada?','How many projects?','Latest project?','What is Sabouna?']}
+ar:{dir:'rtl',brand:'منصة المبرمج مرتضى',langBtn:'English',navDash:'لوحة التحكم',navBiz:'الملف التجاري',navProj:'المشاريع',navContact:'تواصل',
+badge:'المنصة الرسمية للمبرمج مرتضى',
+h1:'منصة المبرمج مرتضى<br><span class="grad">10 مشاريع حقيقية كل يوم</span>',
+sub:'أنا مرتضى، مهندس برمجيات وأمن سيبراني 🛡️ هذه منصتي الرسمية: أبني وأنشر كل يوم 10 مشاريع حقيقية — أمن سيبراني، بايثون، هندسة طائرات مسيّرة، ذكاء اصطناعي، وهندسة كمبيوتر — كل مشروع بلوحة تحكم حقيقية ويُختبر قبل النشر على GitHub ويوتيوب.',
+cta1:'تصفّح المشاريع 🚀',cta2:'الملف التجاري 🏢',cta3:'قناة يوتيوب ▶️',
+dash:'لوحة تحكم المنصة — أرقام حقيقية من بيانات المشاريع',gallery:'معرض مشاريع المنصة',follow:'تابع المنصة وتواصل وياي',
+bizTitle:'الملف التجاري للمنصة | Business Profile',
+bizText:'هذه الصفحة هي الحضور الرسمي لمنصة المبرمج مرتضى على الويب، وتُستخدم مرجعاً للتحقق من حسابات المنصة وقنواتها الرسمية. كل الروابط والأرقام أدناه رسمية وتعود لمالك المنصة.',
+kv:[['اسم المنصة','منصة المبرمج مرتضى | Mortada Platform'],['المالك والمؤسس','المبرمج مرتضى / Programmer Mortada'],['الاختصاص','مهندس برمجيات وأمن سيبراني'],['رابط المنصة','<a href="https://murtaza-omr.github.io/">murtaza-omr.github.io</a>'],['إنستغرام','<a href="https://instagram.com/hd34" target="_blank" rel="noopener">@hd34</a>'],['الهاتف الأول','<a href="tel:+17633422732" dir="ltr">+17633422732</a>'],['الهاتف الثاني','<a href="tel:+447576061496" dir="ltr">+447576061496</a>'],['GitHub','<a href="https://github.com/Murtaza-omr" target="_blank" rel="noopener">github.com/Murtaza-omr</a>'],['يوتيوب','<a href="https://www.youtube.com/@MortadaDailyProjects" target="_blank" rel="noopener">@MortadaDailyProjects</a>'],['X (تويتر)','<a href="https://x.com/Mutraza_ai" target="_blank" rel="noopener">@Mutraza_ai</a>']],
+services:[['💻','تطوير البرمجيات','منصات وتطبيقات ومواقع حقيقية تعمل فعلياً، عربي/إنجليزي.'],['🛡️','الأمن السيبراني','أدوات دفاعية وتحليلية: رصد، فحص، وحماية بيانات حقيقية.'],['🧠','منصات الذكاء الاصطناعي','نماذج وخوارزميات حقيقية تعمل في المتصفح على بيانات فعلية.'],['🚀','مشاريع يومية حقيقية','10 مشاريع كل يوم بلوحات تحكم حقيقية، تُنشر على GitHub ويوتيوب.']],
+phone1:'الهاتف الأول',phone2:'الهاتف الثاني',productLink:'صابونة AI<small>أحد منتجات المنصة</small>',
+footer:'© منصة المبرمج مرتضى / Mortada Platform — مشاريع حقيقية، لا محاكاة ولا عروض وهمية.<br>المبرمج مرتضى / Programmer Mortada · مهندس برمجيات وأمن سيبراني',
+assistant:'صابونة AI',send:'إرسال',search:'ابحث عن مشروع…',all:'الكل',total:'مشروع منشور',fields:'مجالات',perDay:'مشاريع كل يوم',latest:'أحدث مشروع:',preview:'▶ تجربة حية',repo:'الكود',empty:'لا توجد مشاريع مطابقة لبحثك.',
+hello:'أهلاً! أنا صابونة AI 🔴 مساعد منصة المبرمج مرتضى. اسألني عن المنصة أو مرتضى أو المشاريع، أو أي سؤال عام.',thinking:'صابونة تفكّر…',unavailable:'عذراً، صابونة غير متاحة حالياً. جرّب بعد قليل.',
+field:{cyber:'🛡️ أمن سيبراني',python:'🐍 بايثون',drone:'🚁 مسيّرات',ai:'🧠 ذكاء اصطناعي',computer:'💻 هندسة كمبيوتر'},
+quick:['ما هي هذه المنصة؟','من هو مرتضى؟','كم مشروع نشر؟','ما أحدث مشروع؟']},
+en:{dir:'ltr',brand:'Mortada Platform',langBtn:'العربية',navDash:'Dashboard',navBiz:'Business',navProj:'Projects',navContact:'Contact',
+badge:'The official platform of Programmer Mortada',
+h1:'Mortada Platform<br><span class="grad">10 Real Projects Every Day</span>',
+sub:'I am Mortada, a software engineer & cybersecurity specialist 🛡️ This is my official platform: I build and publish 10 real projects every day — cybersecurity, Python, drone engineering, AI engineering, and computer engineering — each with a real dashboard, tested before publishing on GitHub and YouTube.',
+cta1:'Browse Projects 🚀',cta2:'Business Profile 🏢',cta3:'YouTube Channel ▶️',
+dash:'Platform Dashboard — real numbers from project data',gallery:'Platform Project Gallery',follow:'Follow the Platform & Contact Me',
+bizTitle:'Business Profile | الملف التجاري للمنصة',
+bizText:'This page is the official web presence of Mortada Platform and serves as the reference for verifying the platform\u2019s official accounts and channels. Every link and number below is official and belongs to the platform owner.',
+kv:[['Platform name','Mortada Platform | منصة المبرمج مرتضى'],['Owner & founder','Programmer Mortada / المبرمج مرتضى'],['Specialty','Software Engineer & Cybersecurity'],['Platform URL','<a href="https://murtaza-omr.github.io/">murtaza-omr.github.io</a>'],['Instagram','<a href="https://instagram.com/hd34" target="_blank" rel="noopener">@hd34</a>'],['Phone 1','<a href="tel:+17633422732" dir="ltr">+17633422732</a>'],['Phone 2','<a href="tel:+447576061496" dir="ltr">+447576061496</a>'],['GitHub','<a href="https://github.com/Murtaza-omr" target="_blank" rel="noopener">github.com/Murtaza-omr</a>'],['YouTube','<a href="https://www.youtube.com/@MortadaDailyProjects" target="_blank" rel="noopener">@MortadaDailyProjects</a>'],['X (Twitter)','<a href="https://x.com/Mutraza_ai" target="_blank" rel="noopener">@Mutraza_ai</a>']],
+services:[['💻','Software Development','Real platforms, apps and websites that actually work, Arabic/English.'],['🛡️','Cybersecurity','Defensive, analytical tools: monitoring, auditing and protecting real data.'],['🧠','AI Platforms','Real models and algorithms running in the browser on real data.'],['🚀','Daily Real Projects','10 projects every day with real dashboards, published on GitHub and YouTube.']],
+phone1:'Phone 1',phone2:'Phone 2',productLink:'Sabouna AI<small>A product of this platform</small>',
+footer:'© Mortada Platform / منصة المبرمج مرتضى — real projects, no simulations, no fake demos.<br>Programmer Mortada / المبرمج مرتضى · Software Engineer & Cybersecurity',
+assistant:'Sabouna AI',send:'Send',search:'Search projects…',all:'All',total:'Published projects',fields:'Fields',perDay:'Projects per day',latest:'Latest project:',preview:'▶ Live Demo',repo:'Code',empty:'No projects match your search.',
+hello:'Hi! I am Sabouna AI 🔴 the assistant inside Mortada Platform. Ask me about the platform, Mortada or the projects, or any general question.',thinking:'Sabouna is thinking…',unavailable:'Sorry, Sabouna is currently unavailable. Please try again shortly.',
+field:{cyber:'🛡️ Cybersecurity',python:'🐍 Python',drone:'🚁 Drones',ai:'🧠 AI Engineering',computer:'💻 Computer Eng.'},
+quick:['What is this platform?','Who is Mortada?','How many projects?','Latest project?']}
 };
 let lang=localStorage.getItem('mortada-lang')||'ar', filter='all', history=[];
 const $=s=>document.querySelector(s);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function counts(){const c={};FIELDS.forEach(f=>c[f]=PROJECTS.filter(p=>p.field===f).length);return c}
 function applyLang(){
   const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=t.dir;
@@ -516,6 +601,10 @@ function applyLang(){
   $('#langBtn').textContent=t.langBtn;$('#q').placeholder=t.search;$('#qin').placeholder=t.search;
   $('#filters').innerHTML=['all',...FIELDS].map(f=>`<button class="chip ${filter===f?'on':''}" onclick="setFilter('${f}')">${f==='all'?t.all:t.field[f]}</button>`).join('');
   $('#quick').innerHTML=t.quick.map(q=>`<button onclick="quickAsk(this.textContent)">${q}</button>`).join('');
+  $('#bizKv').innerHTML=t.kv.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('');
+  $('#services').innerHTML=t.services.map(([ic,h,p])=>`<div class="svc"><span class="ic">${ic}</span><h3>${h}</h3><p>${p}</p></div>`).join('');
+  const mq=FIELDS.map(f=>`<span>${t.field[f]}</span>`).join('<b>◆</b>')+'<b>◆</b><span>MORTADA PLATFORM</span><b>◆</b><span>10 REAL PROJECTS EVERY DAY</span><b>◆</b>';
+  $('#mq').innerHTML=mq+mq;
   dash();render();
 }
 function toggleLang(){lang=lang==='ar'?'en':'ar';localStorage.setItem('mortada-lang',lang);applyLang()}
@@ -526,9 +615,13 @@ function dash(){
   <div class="stat"><b data-n="5">0</b><span>${t.fields}</span></div>
   <div class="stat"><b data-n="10">0</b><span>${t.perDay}</span></div>
   <div class="stat"><b data-n="${c.cyber+c.ai}">0</b><span>${t.field.cyber} + ${t.field.ai}</span></div>`;
-  document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n;let v=0;const iv=setInterval(()=>{v+=Math.max(1,Math.ceil(n/28));if(v>=n){v=n;clearInterval(iv)}el.textContent=v},34)});
+  document.querySelectorAll('[data-n]').forEach(el=>{
+    const n=+el.dataset.n;if(reduced){el.textContent=n;return}
+    const t0=performance.now(),dur=1100;
+    (function step(now){const p=Math.min(1,(now-t0)/dur);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)})(t0);
+  });
   const max=Math.max(...Object.values(c));
-  $('#bars').innerHTML=FIELDS.map(f=>`<div class="bar"><span>${t.field[f]}</span><div class="track"><div class="fill" style="background:${COLORS[f]}" data-w="${c[f]/max*100}"></div></div><b>${c[f]}</b></div>`).join('');
+  $('#bars').innerHTML=FIELDS.map(f=>`<div class="bar"><span>${t.field[f]}</span><div class="trackbar"><div class="fill" style="background:${COLORS[f]}" data-w="${c[f]/max*100}"></div></div><b>${c[f]}</b></div>`).join('');
   requestAnimationFrame(()=>document.querySelectorAll('.fill').forEach(e=>e.style.width=e.dataset.w+'%'));
   $('#latest').innerHTML=`${t.latest} <a href="${latest.preview}" target="_blank" rel="noopener">${lang==='ar'?latest.ar:latest.en}</a> · ${latest.date.slice(0,10)}`;
 }
@@ -537,28 +630,70 @@ function render(){
   const list=[...PROJECTS].sort((a,b)=>b.date.localeCompare(a.date))
     .filter(p=>filter==='all'||p.field===filter)
     .filter(p=>!q||(p.ar+p.en+p.ideaAr+p.ideaEn).toLowerCase().includes(q));
-  $('#grid').innerHTML=list.map((p,i)=>`<article class="card" style="animation-delay:${Math.min(i*40,400)}ms">
+  $('#grid').innerHTML=list.map(p=>`<article class="card">
     <span class="tag">${t.field[p.field]}</span><span class="date"> ${p.date.slice(0,10)}</span>
     <h3>${lang==='ar'?p.ar:p.en}</h3><div class="en">${lang==='ar'?p.en:p.ar}</div>
     <p>${lang==='ar'?p.ideaAr:p.ideaEn}</p>
     <div class="links"><a href="${p.preview}" target="_blank" rel="noopener">${t.preview}</a><a class="repo" href="${p.repo}" target="_blank" rel="noopener">${t.repo}</a></div>
   </article>`).join('');
   $('#empty').style.display=list.length?'none':'block';$('#empty').textContent=t.empty;
+  bindTilt();
 }
-/* Sabouna eyes follow pointer/touch */
-function moveEyes(x,y){document.querySelectorAll('.eye').forEach(e=>{const r=e.getBoundingClientRect(),dx=x-(r.left+r.width/2),dy=y-(r.top+r.height/2),a=Math.atan2(dy,dx),d=Math.min(3,Math.hypot(dx,dy)/40);e.style.setProperty('--x',Math.cos(a)*d+'px');e.firstChild;e.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`})}
-addEventListener('pointermove',e=>moveEyes(e.clientX,e.clientY));
+/* Card tilt + glow follows pointer (desktop only, respects reduced motion) */
+function bindTilt(){
+  if(reduced||matchMedia('(hover: none)').matches)return;
+  document.querySelectorAll('.card').forEach(card=>{
+    card.onpointermove=e=>{
+      const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      card.style.setProperty('--mx',(x*100)+'%');card.style.setProperty('--my',(y*100)+'%');
+      card.style.transform=`rotateX(${(0.5-y)*7}deg) rotateY(${(x-0.5)*9}deg) translateY(-4px)`;
+    };
+    card.onpointerleave=()=>card.style.transform='';
+  });
+}
+/* Scroll reveal */
+const io=('IntersectionObserver' in window&&!reduced)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
+document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
+/* Canvas particle network — light, pauses when tab hidden, off for reduced motion */
+(function(){
+  if(reduced)return;
+  const cv=$('#net'),ctx=cv.getContext('2d');let W,H,pts=[],run=true;
+  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;
+    const n=Math.min(70,Math.max(26,Math.floor(W*H/26000)));
+    pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.7+.7}));
+  }
+  size();addEventListener('resize',size);
+  document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)requestAnimationFrame(frame)});
+  function frame(){
+    if(!run)return;
+    ctx.clearRect(0,0,W,H);
+    for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle='rgba(160,200,255,.75)';ctx.fill();}
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
+      if(d<15000){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+        ctx.strokeStyle=`rgba(120,150,255,${(1-d/15000)*.28})`;ctx.lineWidth=1;ctx.stroke();}
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+/* Sabouna assistant eyes follow pointer/touch */
+function moveEyes(x,y){document.querySelectorAll('.eye').forEach(e=>{const r=e.getBoundingClientRect(),dx=x-(r.left+r.width/2),dy=y-(r.top+r.height/2),a=Math.atan2(dy,dx),d=Math.min(3,Math.hypot(dx,dy)/40);e.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`})}
+addEventListener('pointermove',e=>moveEyes(e.clientX,e.clientY),{passive:true});
 addEventListener('touchmove',e=>moveEyes(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
 /* Assistant */
 function togglePanel(){$('#panel').classList.toggle('open');if($('#panel').classList.contains('open')&&!$('#msgs').children.length)addMsg(T[lang].hello)}
 function addMsg(txt,me){const d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=txt;$('#msgs').appendChild(d);$('#msgs').scrollTop=1e6;return d}
 function localAnswer(q){
   const c=counts(),latest=[...PROJECTS].sort((a,b)=>b.date.localeCompare(a.date))[0],s=q.toLowerCase();
-  if(/مرتضى|mortada|من هو|who/.test(s))return lang==='ar'?'المبرمج مرتضى مهندس برمجيات وأمن سيبراني، يبني 10 مشاريع حقيقية كل يوم وينشرها على GitHub ويوتيوب، وهو صانع منصة صابونة AI 🔴':'Programmer Mortada is a software engineer & cybersecurity specialist who builds 10 real projects every day, publishes them on GitHub and YouTube, and created the Sabouna AI platform 🔴';
-  if(/كم|عدد|how many|count/.test(s))return lang==='ar'?`نشر مرتضى ${PROJECTS.length} مشروعاً حتى الآن: ${FIELDS.map(f=>T.ar.field[f]+' '+c[f]).join('، ')}.`:`Mortada has published ${PROJECTS.length} projects so far: ${FIELDS.map(f=>T.en.field[f]+' '+c[f]).join(', ')}.`;
+  if(/منصة|platform|ما هي|what is this/.test(s))return lang==='ar'?'هذه منصة المبرمج مرتضى (Mortada Platform): المنصة الرسمية لمرتضى، مهندس برمجيات وأمن سيبراني، ينشر عليها 10 مشاريع حقيقية كل يوم على GitHub ويوتيوب. للتواصل: إنستغرام @hd34، هاتف +17633422732 / +447576061496.':'This is Mortada Platform: the official platform of Programmer Mortada, software engineer & cybersecurity specialist, publishing 10 real projects every day on GitHub and YouTube. Contact: Instagram @hd34, phone +17633422732 / +447576061496.';
+  if(/مرتضى|mortada|من هو|who/.test(s))return lang==='ar'?'المبرمج مرتضى مهندس برمجيات وأمن سيبراني وصاحب منصة المبرمج مرتضى، يبني 10 مشاريع حقيقية كل يوم وينشرها على GitHub ويوتيوب. إنستغرام @hd34.':'Programmer Mortada is a software engineer & cybersecurity specialist and owner of Mortada Platform. He builds 10 real projects every day and publishes them on GitHub and YouTube. Instagram @hd34.';
+  if(/كم|عدد|how many|count/.test(s))return lang==='ar'?`نشرت المنصة ${PROJECTS.length} مشروعاً حتى الآن: ${FIELDS.map(f=>T.ar.field[f]+' '+c[f]).join('، ')}.`:`The platform has published ${PROJECTS.length} projects so far: ${FIELDS.map(f=>T.en.field[f]+' '+c[f]).join(', ')}.`;
   if(/أحدث|اخر|آخر|latest|newest/.test(s))return (lang==='ar'?`أحدث مشروع: ${latest.ar} — جرّبه: `:`Latest project: ${latest.en} — try it: `)+latest.preview;
-  if(/صابونة|sabouna/.test(s))return lang==='ar'?'صابونة AI منصة ذكاء اصطناعي صنعها المبرمج مرتضى: محادثة وبناء مواقع وأدوات حقيقية. جرّبها: https://sabouna-ai-production.up.railway.app':'Sabouna AI is an AI platform created by Programmer Mortada: chat, website building and real tools. Try it: https://sabouna-ai-production.up.railway.app';
-  const hit=PROJECTS.find(p=>s.includes(p.en.toLowerCase().split(' ')[0])&&p.en.length>3&&s.length>3&&p.en.toLowerCase().includes(s.replace(/[؟?]/g,'').trim()));
+  if(/تواصل|هاتف|رقم|contact|phone|instagram|انست/.test(s))return lang==='ar'?'تواصل مع المنصة: إنستغرام @hd34، هاتف +17633422732، هاتف ثانٍ +447576061496، GitHub: github.com/Murtaza-omr، يوتيوب @MortadaDailyProjects.':'Contact the platform: Instagram @hd34, phone +17633422732, second phone +447576061496, GitHub github.com/Murtaza-omr, YouTube @MortadaDailyProjects.';
+  if(/صابونة|sabouna/.test(s))return lang==='ar'?'أنا صابونة AI 🔴 مساعد داخل منصة المبرمج مرتضى، وأيضاً أحد منتجات المنصة: محادثة وبناء مواقع وأدوات حقيقية على https://sabouna-ai-production.up.railway.app':'I am Sabouna AI 🔴 the assistant inside Mortada Platform, and also one of its products: chat, website building and real tools at https://sabouna-ai-production.up.railway.app';
+  const hit=PROJECTS.find(p=>s.length>3&&p.en.toLowerCase().includes(s.replace(/[؟?]/g,'').trim()));
   if(hit)return (lang==='ar'?hit.ar+' — '+hit.ideaAr+' جرّبه: ':hit.en+' — '+hit.ideaEn+' Try it: ')+hit.preview;
   return null;
 }
@@ -568,7 +703,7 @@ async function answer(q){
   const local=localAnswer(q);if(local){addMsg(local);history.push({role:'user',content:q},{role:'assistant',content:local});return}
   const wait=addMsg(T[lang].thinking);
   try{
-    const r=await fetch('https://sabouna-ai-production.up.railway.app/api/assistant/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,project:'Mortada personal website',lang,history:history.slice(-10)})});
+    const r=await fetch('https://sabouna-ai-production.up.railway.app/api/assistant/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,project:'Mortada Platform',lang,history:history.slice(-10)})});
     const d=await r.json().catch(()=>({}));
     wait.textContent=r.ok&&d.reply?d.reply:(d.error||T[lang].unavailable);
     if(r.ok&&d.reply)history.push({role:'user',content:q},{role:'assistant',content:d.reply});
