@@ -1,16 +1,16 @@
-# منصة المبرمج مرتضى | Mortada Platform
+# منصة المطور مرتضى | Mortada Platform
 
 ![Banner](assets/banner.png)
 
 **Live / رابط المنصة:** https://murtaza-omr.github.io/
 
-منصة المبرمج مرتضى هي الحضور الرسمي لمرتضى — مهندس برمجيات وأمن سيبراني — على الويب، وتُستخدم مرجعاً للتحقق من حسابات المنصة وقنواتها الرسمية. تنشر المنصة كل مشاريعه (10 مشاريع حقيقية كل يوم: أمن سيبراني، بايثون، هندسة طائرات مسيّرة، ذكاء اصطناعي، هندسة كمبيوتر) مع لوحة تحكم حقيقية محسوبة من بيانات المشاريع، ملف تجاري، فلترة وبحث، ومساعد صابونة AI داخل المنصة.
+منصة المطور مرتضى هي الحضور الرسمي لمرتضى — مهندس برمجيات وأمن سيبراني — على الويب، وتُستخدم مرجعاً للتحقق من حسابات المنصة وقنواتها الرسمية. تنشر المنصة كل مشاريعه (10 مشاريع حقيقية كل يوم: أمن سيبراني، بايثون، هندسة طائرات مسيّرة، ذكاء اصطناعي، هندسة كمبيوتر) مع لوحة تحكم حقيقية محسوبة من بيانات المشاريع، ملف تجاري، فلترة وبحث، ومساعد صابونة AI داخل المنصة.
 
-Mortada Platform is the official web presence of Programmer Mortada — software engineer & cybersecurity — and the reference for verifying the platform's official accounts and channels. It showcases all his projects (10 real projects every day: cybersecurity, Python, drone engineering, AI engineering, computer engineering) with a real dashboard computed from project data, a business profile, filtering, search, and the Sabouna AI assistant inside the platform.
+Mortada Platform is the official web presence of Developer Mortada — software engineer & cybersecurity — and the reference for verifying the platform's official accounts and channels. It showcases all his projects (10 real projects every day: cybersecurity, Python, drone engineering, AI engineering, computer engineering) with a real dashboard computed from project data, a business profile, filtering, search, and the Sabouna AI assistant inside the platform.
 
 ## الملف التجاري | Business Profile
-- **المنصة | Platform:** منصة المبرمج مرتضى | Mortada Platform — https://murtaza-omr.github.io/
-- **المالك | Owner:** المبرمج مرتضى / Programmer Mortada
+- **المنصة | Platform:** منصة المطور مرتضى | Mortada Platform — https://murtaza-omr.github.io/
+- **المالك | Owner:** المطور مرتضى / Developer Mortada
 - **الاختصاص | Specialty:** مهندس برمجيات وأمن سيبراني / Software Engineer & Cybersecurity
 - **الخدمات | Services:** تطوير برمجيات، أمن سيبراني دفاعي، منصات ذكاء اصطناعي، مشاريع يومية حقيقية / Software development, defensive cybersecurity, AI platforms, daily real projects
 
@@ -39,4 +39,4 @@ The site is data-driven: append one entry to the `PROJECTS` array in `index.html
 
 Open the platform link, toggle Arabic/English, check the dashboard and business profile, filter projects by field or search, and click "Live Demo" on any project. Tap the red Sabouna ball to ask the platform assistant.
 
-© منصة المبرمج مرتضى / Mortada Platform — المبرمج مرتضى / Programmer Mortada
+© منصة المطور مرتضى / Mortada Platform — المطور مرتضى / Developer Mortada
