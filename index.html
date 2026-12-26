@@ -258,7 +258,9 @@ img{animation:mz-kenburns 14s ease-in-out infinite alternate}
   <header><span>🔴 <span data-i="assistant"></span></span><button onclick="togglePanel()" aria-label="Close">✕</button></header>
   <div id="msgs"></div>
   <div class="quick" id="quick"></div>
-  <form id="ask" onsubmit="return ask(event)"><input id="qin"><button data-i="send"></button></form>
+  <form id="ask" onsubmit="return ask(event)"><button type="button" id="camBtn" title="التقاط صورة / Take a photo" aria-label="Take a photo" style="font-size:18px">📷</button><button type="button" id="imgBtn" title="رفع صورة / Upload an image" aria-label="Upload an image" style="font-size:18px">🖼</button><input id="qin"><button data-i="send"></button></form>
+<input type="file" id="camIn" accept="image/*" capture="environment" hidden>
+<input type="file" id="imgIn" accept="image/*" hidden>
 </div>
 
 <script>
@@ -1550,6 +1552,25 @@ async function answer(q){
     if(r.ok&&d.reply)history.push({role:'user',content:q},{role:'assistant',content:d.reply});
   }catch(_){wait.textContent=T[lang].unavailable}
 }
+/* Image capture/upload -> Sabouna server analysis */
+async function sendImage(file){
+  if(!file)return;
+  const wait=addMsg(lang==='ar'?'📷 جاي أحلل الصورة…':'📷 Analysing the image…');
+  try{
+    const bmp=await createImageBitmap(file);
+    const scale=Math.min(1,1280/Math.max(bmp.width,bmp.height));
+    const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*scale);cv.height=Math.round(bmp.height*scale);
+    cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+    const base64=cv.toDataURL('image/jpeg',0.85).split(',')[1];
+    const r=await fetch('https://sabouna-ai-production.up.railway.app/api/assistant/image',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({base64,lang,question:$('#qin').value.trim()})});
+    const d=await r.json().catch(()=>({}));
+    wait.textContent=r.ok&&d.reply?d.reply:(d.error||T[lang].unavailable);
+  }catch(_){wait.textContent=T[lang].unavailable}
+}
+$('#camBtn').onclick=()=>$('#camIn').click();
+$('#imgBtn').onclick=()=>$('#imgIn').click();
+$('#camIn').onchange=e=>{sendImage(e.target.files[0]);e.target.value=''};
+$('#imgIn').onchange=e=>{sendImage(e.target.files[0]);e.target.value=''};
 applyLang();
 </script>
 
