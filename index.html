@@ -267,6 +267,16 @@ img{animation:mz-kenburns 14s ease-in-out infinite alternate}
 /* ===== PROJECTS DATA — append one entry per new daily project ===== */
 const PROJECTS = [
  {
+ "date": "2026-12-27 10:00",
+ "field": "computer",
+ "ar": "LAB 37 — مختبر هندسة التصنيع والتشغيل المتقدم",
+ "en": "LAB 37 — Manufacturing & Advanced Machining Engineering Lab",
+ "ideaAr": "مختبر جامعي تفاعلي ضمن MURTAZA ENGINEERING & TECHNOLOGY LABS: خراطة وتفريز وثقب بسرعة وتغذية وMRR وقدرة وعزم وخشونة نظرية موسومة، عمر أداة Taylor وكلفة، سماحيات أسوأ حالة/RSS وقدرة Cp/Cpk، طباعة FDM، حقن مبسّط موسوم، لحام وثني صاج، وCSV صارم بانحدار Taylor، تصدير CSV/JSON ولوحة 14 مؤشراً — نماذج تعليمية موسومة وحدود موثقة، تعليمي فقط ليس برمجة CNC ولا سلامة ماكينات ولا مطابقة كود، بالعربي والإنجليزي مع صابونة AI",
+ "ideaEn": "An interactive university lab in MURTAZA ENGINEERING & TECHNOLOGY LABS: turning, milling and drilling speed, feed, MRR, power, torque and labelled theoretical roughness, Taylor tool life and cost, worst-case/RSS tolerances and Cp/Cpk, FDM printing, labelled simplified injection molding, welding and sheet-metal bending, and strict CSV with Taylor regression, CSV/JSON export and a 14-indicator dashboard — labelled educational models with documented limits, educational only not CNC programming, machine safety or code compliance, Arabic and English with Sabouna AI.",
+ "preview": "https://murtaza-omr.github.io/lab-manufacturing-machining/",
+ "repo": "https://github.com/Murtaza-omr/lab-manufacturing-machining"
+},
+{
  "date": "2026-12-27 08:00",
  "field": "computer",
  "ar": "LAB 36 — مختبر هندسة التكييف والتبريد",
@@ -1615,6 +1625,7 @@ function localAnswer(q){
   if(/كم|عدد|how many|count/.test(s))return lang==='ar'?`نشرت المنصة ${PROJECTS.length} مشروعاً حتى الآن: ${FIELDS.map(f=>T.ar.field[f]+' '+c[f]).join('، ')}.`:`The platform has published ${PROJECTS.length} projects so far: ${FIELDS.map(f=>T.en.field[f]+' '+c[f]).join(', ')}.`;
   if(/أحدث|اخر|آخر|latest|newest/.test(s))return (lang==='ar'?`أحدث مشروع: ${latest.ar} — جرّبه: `:`Latest project: ${latest.en} — try it: `)+latest.preview;
   if(/تواصل|هاتف|رقم|contact|phone|instagram|انست/.test(s))return lang==='ar'?'تواصل مع المنصة: إنستغرام @hd34، هاتف +17633422732، هاتف ثانٍ +447576061496، GitHub: github.com/Murtaza-omr، يوتيوب @MortadaDailyProjects.':'Contact the platform: Instagram @hd34, phone +17633422732, second phone +447576061496, GitHub github.com/Murtaza-omr, YouTube @MortadaDailyProjects.';
+  if(/إشعار|اشعار|جرس|notification|bell|تنبيه/.test(s))return lang==='ar'?'🔔 إشعارات صابونة: سجّل دخولك على https://sabouna-ai-production.up.railway.app واضغط جرس الإشعارات 🔔 أعلى الصفحة — هناك إحالاتك (+مليار) وتذكيراتك ومهامك، وتكدر تربط تيليغرام وتفعّل إشعارات جهازك من نفس اللوحة.':'🔔 Sabouna notifications: sign in at https://sabouna-ai-production.up.railway.app and tap the bell 🔔 at the top — referrals (+a billion), reminders and tasks live there, and you can link Telegram and enable device push from the same panel.';
   if(/دعوة|إحالة|احالة|مليار|invite|referral/.test(s))return lang==='ar'?'🎁 دعوة صابونة: سجّل دخولك على https://sabouna-ai-production.up.railway.app وخذ رمز/رابط دعوتك من لوحة الدعوة وابعثه لصديقك. صديقك يلصق الرمز بصندوق «استرداد قيمة رمز الإحالة» أو يسجل من رابطك، وكل واحد منكم يحصل 1,000,000,000 نقطة داخلية بصابونة، مرة وحدة للمدعو.':'🎁 Sabouna invite: sign in at https://sabouna-ai-production.up.railway.app, take your invite code/link from the invite panel and send it to your friend. Your friend pastes the code in the referral redeem box or registers via your link, and you both get 1,000,000,000 internal Sabouna points, once per invitee.';
   if(/صابونة|sabouna/.test(s))return lang==='ar'?'أنا صابونة AI 🔴 مساعد داخل منصة المطور مرتضى، وأيضاً أحد منتجات المنصة: محادثة وبناء مواقع وأدوات حقيقية على https://sabouna-ai-production.up.railway.app':'I am Sabouna AI 🔴 the assistant inside Mortada Platform, and also one of its products: chat, website building and real tools at https://sabouna-ai-production.up.railway.app';
   const hit=PROJECTS.find(p=>s.length>3&&p.en.toLowerCase().includes(s.replace(/[؟?]/g,'').trim()));
